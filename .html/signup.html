@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCycle | Sign Up</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/signup.css">
+</head>
+<body>
+    <div class="signup-shell">
+        <div class="signup-card">
+            <div class="brand-block">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h1>Create your account</h1>
+                <p>Make India Greener.</p>
+            </div>
+
+            <form class="signup-form" id="signupForm">
+                <div class="row">
+                    <div>
+                        <label for="firstName">First name</label>
+                        <input id="firstName" type="text" placeholder="Enter first name" required>
+                    </div>
+                    <div>
+                        <label for="lastName">Last name</label>
+                        <input id="lastName" type="text" placeholder="Enter last name" required>
+                    </div>
+                </div>
+
+                <label for="email">Email address</label>
+                <input id="email" type="email" placeholder="you@example.com" required>
+
+                <label for="dob">Birth date</label>
+                <input id="dob" type="date" required>
+
+                <label for="source">How did you hear about GreenCycle?</label>
+                <select id="source" required>
+                    <option value="">Select one</option>
+                    <option value="social">Social media</option>
+                    <option value="friend">Friend or family</option>
+                    <option value="school">School or college</option>
+                    <option value="ngo">NGO or community program</option>
+                    <option value="other">Other</option>
+                </select>
+
+                <label for="reason">Tell us why you want to join</label>
+                <textarea id="reason" placeholder="Share a short note about your motivation"></textarea>
+
+                <div class="verify-box">
+                    <p>This preview uses a demo verification step. Enter <strong>5</strong> to continue.</p>
+                    <input id="verifyInput" type="text" placeholder="Enter 5" required>
+                </div>
+
+                <div id="signupMessage" class="signup-message" aria-live="polite"></div>
+
+                <button type="submit" class="primary-btn">Create account</button>
+            </form>
+
+            <div class="auth-links">
+                <a href="login.html">Already have an account?</a>
+                <a href="index.html">Back to home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/signup.js"></script>
+</body>
+</html>

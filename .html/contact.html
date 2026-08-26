@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact GreenCycle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-bar">
+        <a class="brand" href="index.html">GreenCycle</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html" class="active">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="contact-page">
+      <section class="hero-section compact">
+        <div class="hero-copy">
+          <p class="eyebrow">Get in touch</p>
+          <h1>We’d love to hear from you.</h1>
+          <p>Whether you’re a resident, school, or partner organization, we’re happy to connect.</p>
+        </div>
+      </section>
+
+      <section class="contact-grid">
+        <form class="contact-form" id="contactForm">
+          <label>
+            Name
+            <input type="text" name="name" placeholder="Your name" required />
+          </label>
+          <label>
+            Email
+            <input type="email" name="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="5" placeholder="Tell us how we can help." required></textarea>
+          </label>
+          <button type="submit">Send message</button>
+          <p class="form-status" id="formStatus">We’ll reply within 2 business days.</p>
+        </form>
+
+        <aside class="contact-card">
+          <h2>Contact details</h2>
+          <p>Email: hello@greencycle.org</p>
+          <p>Phone: +91 98765 43210</p>
+          <p>Location: Chennai, Tamil Nadu</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>© <span id="year"></span> GreenCycle. Cleaner communities start here.</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

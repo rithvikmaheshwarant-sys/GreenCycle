@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCycle | Donate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/donate.css">
+</head>
+<body>
+    <header class="page-header">
+        <div class="brand-row">
+            <div class="brand-mark">🌿</div>
+            <div>
+                <h1>GreenCycle</h1>
+                <p>Donate your recyclables.</p>
+            </div>
+        </div>
+        <nav class="top-nav">
+            <a href="index.html">Home</a>
+            <a href="home.html">Home Page</a>
+            <a href="login.html">Login</a>
+        </nav>
+    </header>
+
+    <main class="donate-shell">
+        <section class="donate-card">
+            <h2>Donate recyclable items</h2>
+            <p>Choose the type of item you want to contribute and help your community grow greener.</p>
+            <form id="donateForm">
+                <label for="itemType">Item type</label>
+                <select id="itemType">
+                    <option value="Plastic bottle">Plastic bottle</option>
+                    <option value="Paper">Paper</option>
+                    <option value="Cardboard">Cardboard</option>
+                    <option value="E-waste">E-waste</option>
+                </select>
+
+                <label for="quantity">Estimated quantity</label>
+                <input id="quantity" type="number" min="1" value="1">
+
+                <button type="submit" class="primary-btn">Submit donation</button>
+            </form>
+            <p id="donationMessage" class="message"></p>
+        </section>
+    </main>
+
+    <script src="../js/donate.js"></script>
+</body>
+</html>

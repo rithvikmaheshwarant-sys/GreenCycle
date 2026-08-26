@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCycle | Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/login.css">
+</head>
+<body>
+    <div class="login-shell">
+        <div class="login-card">
+            <div class="brand-block">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h1>GreenCycle</h1>
+                <p>Make India Greener.</p>
+            </div>
+            <form class="login-form">
+                <label for="username">Username</label>
+                <input id="username" type="text" placeholder="Enter your username" value="rithvikmaheshwaran">
+
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Enter your password" value="GreenCycle123!">
+
+                <button type="submit" class="primary-btn">Log In</button>
+            </form>
+
+            <div class="auth-divider"><span>or continue with</span></div>
+            <div class="social-actions">
+                <button class="social-btn google" id="googleBtn"><i class="fa-brands fa-google"></i> Google</button>
+                <button class="social-btn apple" id="appleBtn"><i class="fa-brands fa-apple"></i> Apple</button>
+            </div>
+
+            <div id="socialStatus" class="social-status" aria-live="polite"></div>
+
+            <div class="auth-links">
+                <a href="signup.html" class="secondary-link">Create an account</a>
+                <a href="index.html" class="back-link">← Return to home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>
