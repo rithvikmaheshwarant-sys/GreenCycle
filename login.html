@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCycle | Login</title>
+    <meta name="description" content="Sign in to your GreenCycle account and continue your recycling journey.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --green: #22c55e;
+            --dark: #166534;
+            --text: #163a24;
+            --gray: #5f6f65;
+            --white: #ffffff;
+            --shadow: 0 28px 70px rgba(15,23,42,0.14);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at 15% 20%, rgba(34,197,94,0.15), transparent 35%),
+                radial-gradient(circle at 85% 80%, rgba(20,184,166,0.12), transparent 30%),
+                linear-gradient(135deg, #f0fff4 0%, #e8fff2 45%, #f8fffd 100%);
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            color: var(--text);
+        }
+
+        /* Floating shapes background */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 10% 90%, rgba(34,197,94,0.06) 0%, transparent 40%),
+                radial-gradient(circle at 90% 10%, rgba(20,184,166,0.06) 0%, transparent 40%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .login-shell {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Back link */
+        .back-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255,255,255,0.6);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .back-nav:hover { transform: translateX(-3px); box-shadow: 0 6px 16px rgba(22,101,52,0.1); }
+
+        .login-card {
+            background: rgba(255,255,255,0.82);
+            backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.62);
+            border-radius: 36px;
+            box-shadow: var(--shadow);
+            padding: 42px 40px;
+            animation: slideUp 0.45s cubic-bezier(0.16,1,0.3,1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(22px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Brand */
+        .brand-block {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .brand-icon {
+            width: 64px; height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            display: grid; place-items: center;
+            margin: 0 auto 14px;
+            font-size: 1.5rem; color: #fff;
+            box-shadow: 0 10px 24px rgba(34,197,94,0.3);
+            animation: pulse-icon 2.5s ease-in-out infinite;
+        }
+        @keyframes pulse-icon {
+            0%, 100% { box-shadow: 0 10px 24px rgba(34,197,94,0.3); }
+            50% { box-shadow: 0 10px 36px rgba(34,197,94,0.5); }
+        }
+        .brand-block h1 {
+            font-size: 1.7rem; font-weight: 700; color: #111;
+            letter-spacing: -0.01em;
+        }
+        .brand-block p { color: var(--gray); font-size: 0.92rem; margin-top: 4px; }
+
+        /* Tabs */
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(34,197,94,0.07);
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 24px;
+        }
+        .tab-btn {
+            border: none; background: transparent; padding: 10px;
+            border-radius: 10px; font-family: inherit; font-weight: 600;
+            font-size: 0.9rem; cursor: pointer; color: var(--gray);
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+        }
+        .tab-btn.active {
+            background: #fff; color: var(--dark);
+            box-shadow: 0 4px 12px rgba(15,23,42,0.08);
+        }
+
+        /* Form */
+        .auth-form { display: none; }
+        .auth-form.active { display: grid; gap: 14px; }
+
+        .field-group { display: grid; gap: 6px; }
+        .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        label { font-weight: 600; font-size: 0.9rem; color: var(--text); }
+
+        .input-wrap {
+            position: relative;
+            display: flex; align-items: center;
+        }
+        .input-wrap i {
+            position: absolute; left: 14px;
+            color: rgba(34,197,94,0.6); font-size: 0.95rem; pointer-events: none;
+        }
+        .input-wrap input {
+            width: 100%;
+            padding: 12px 14px 12px 38px;
+            border: 1.5px solid #dceee4;
+            border-radius: 14px;
+            font-family: inherit; font-size: 0.95rem;
+            background: rgba(255,255,255,0.9);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-wrap input:focus {
+            border-color: var(--green);
+            box-shadow: 0 0 0 3px rgba(34,197,94,0.14);
+        }
+        .input-wrap .toggle-pw {
+            position: absolute; right: 14px;
+            background: none; border: none; cursor: pointer;
+            color: var(--gray); font-size: 0.9rem; padding: 4px;
+        }
+
+        .forgot-link {
+            text-align: right; margin-top: -4px;
+        }
+        .forgot-link a {
+            font-size: 0.85rem; color: var(--dark); font-weight: 600;
+            text-decoration: none;
+        }
+        .forgot-link a:hover { text-decoration: underline; }
+
+        .error-msg {
+            display: none; padding: 10px 14px; border-radius: 10px;
+            background: rgba(239,68,68,0.08); color: #b91c1c;
+            font-size: 0.88rem; font-weight: 600;
+        }
+        .error-msg.show { display: block; }
+
+        .primary-btn {
+            width: 100%; padding: 14px;
+            border: none; border-radius: 14px;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: #fff; font-family: inherit;
+            font-weight: 700; font-size: 1rem; cursor: pointer;
+            box-shadow: 0 10px 24px rgba(34,197,94,0.28);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            position: relative; overflow: hidden;
+        }
+        .primary-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(34,197,94,0.38); }
+        .primary-btn:active { transform: translateY(0); }
+        .primary-btn.loading { pointer-events: none; opacity: 0.85; }
+        .primary-btn .btn-spinner {
+            display: none; width: 18px; height: 18px;
+            border: 2px solid rgba(255,255,255,0.4);
+            border-top-color: #fff; border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 0 auto;
+        }
+        .primary-btn.loading .btn-text { display: none; }
+        .primary-btn.loading .btn-spinner { display: block; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Divider */
+        .divider {
+            display: flex; align-items: center; gap: 12px;
+            color: var(--gray); font-size: 0.85rem;
+        }
+        .divider::before, .divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: rgba(34,197,94,0.18);
+        }
+
+        /* Social buttons */
+        .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .social-btn {
+            display: flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 12px 14px; border-radius: 14px;
+            border: 1.5px solid #dceee4;
+            background: rgba(255,255,255,0.9);
+            font-family: inherit; font-weight: 600; font-size: 0.9rem;
+            color: var(--text); cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .social-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(15,23,42,0.08); border-color: var(--green); }
+        .social-btn .fa-google { color: #ea4335; }
+        .social-btn .fa-apple { color: #111; }
+
+        .social-status {
+            text-align: center; min-height: 20px;
+            font-size: 0.88rem; font-weight: 600; color: var(--dark);
+        }
+
+        /* Terms / links */
+        .terms { font-size: 0.8rem; color: var(--gray); text-align: center; }
+        .terms a { color: var(--dark); font-weight: 600; text-decoration: none; }
+
+        .auth-footer {
+            text-align: center; margin-top: 18px;
+            font-size: 0.9rem; color: var(--gray);
+        }
+        .auth-footer a { color: var(--dark); font-weight: 700; text-decoration: none; }
+        .auth-footer a:hover { text-decoration: underline; }
+
+        /* Success overlay */
+        .success-overlay {
+            display: none; position: absolute; inset: 0;
+            border-radius: 36px; background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(10px);
+            flex-direction: column; align-items: center; justify-content: center;
+            gap: 14px; z-index: 10;
+            animation: fadeIn 0.3s ease;
+        }
+        .success-overlay.show { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .success-icon {
+            width: 72px; height: 72px; border-radius: 50%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            display: grid; place-items: center;
+            font-size: 2rem; color: #fff;
+            box-shadow: 0 12px 28px rgba(34,197,94,0.35);
+            animation: popIn 0.4s cubic-bezier(0.16,1,0.3,1);
+        }
+        @keyframes popIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+        .success-overlay h3 { font-size: 1.4rem; color: var(--dark); }
+        .success-overlay p { color: var(--gray); font-size: 0.9rem; }
+
+        @media (max-width: 520px) {
+            .login-card { padding: 28px 22px; border-radius: 28px; }
+            .field-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-shell">
+        <a href="index.html" class="back-nav"><i class="fa-solid fa-arrow-left"></i> Back to GreenCycle</a>
+
+        <div class="login-card" style="position:relative;">
+
+            <!-- Success overlay -->
+            <div class="success-overlay" id="successOverlay">
+                <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+                <h3 id="successTitle">Welcome back!</h3>
+                <p id="successMsg">Redirecting you to GreenCycle…</p>
+            </div>
+
+            <div class="brand-block">
+                <div class="brand-icon"><i class="fa-solid fa-leaf"></i></div>
+                <h1>GreenCycle</h1>
+                <p>Make India Greener.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="auth-tabs" role="tablist">
+                <button class="tab-btn active" id="tabLogin" role="tab" aria-selected="true" aria-controls="formLogin">Log In</button>
+                <button class="tab-btn" id="tabSignup" role="tab" aria-selected="false" aria-controls="formSignup">Sign Up</button>
+            </div>
+
+            <!-- ── LOGIN FORM ── -->
+            <form class="auth-form active" id="formLogin" novalidate>
+                <div class="field-group">
+                    <label for="loginEmail">Email or Username</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" id="loginEmail" placeholder="you@example.com" autocomplete="username">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+                        <button type="button" class="toggle-pw" id="toggleLoginPw" aria-label="Toggle password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="forgot-link"><a href="#">Forgot password?</a></div>
+                <div class="error-msg" id="loginError"></div>
+                <button type="submit" class="primary-btn" id="loginBtn">
+                    <span class="btn-text">Log In</span>
+                    <div class="btn-spinner"></div>
+                </button>
+            </form>
+
+            <!-- ── SIGNUP FORM ── -->
+            <form class="auth-form" id="formSignup" novalidate>
+                <div class="field-row">
+                    <div class="field-group">
+                        <label for="signupFirst">First name</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="signupFirst" placeholder="Rithvik">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="signupLast">Last name</label>
+                        <div class="input-wrap">
+                            <i class="fa-solid fa-user"></i>
+                            <input type="text" id="signupLast" placeholder="M">
+                        </div>
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="signupEmail">Email address</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label for="signupPassword">Password</label>
+                    <div class="input-wrap">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" id="signupPassword" placeholder="Create a password" autocomplete="new-password">
+                        <button type="button" class="toggle-pw" id="toggleSignupPw" aria-label="Toggle password">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="error-msg" id="signupError"></div>
+                <p class="terms">By signing up, you agree to GreenCycle's <a href="#">Terms</a> &amp; <a href="#">Privacy Policy</a>.</p>
+                <button type="submit" class="primary-btn" id="signupBtn">
+                    <span class="btn-text">Create Account</span>
+                    <div class="btn-spinner"></div>
+                </button>
+            </form>
+
+            <!-- Social auth -->
+            <div class="divider" style="margin-top:20px;">or continue with</div>
+            <div class="social-row" style="margin-top:12px;">
+                <button class="social-btn" id="googleBtn" type="button">
+                    <i class="fa-brands fa-google"></i> Google
+                </button>
+                <button class="social-btn" id="appleBtn" type="button">
+                    <i class="fa-brands fa-apple"></i> Apple
+                </button>
+            </div>
+            <p class="social-status" id="socialStatus" aria-live="polite"></p>
+        </div><!-- /.login-card -->
+    </div>
+
+    <script>
+    (function () {
+        // ── Tab switching ──
+        const tabLogin = document.getElementById('tabLogin');
+        const tabSignup = document.getElementById('tabSignup');
+        const formLogin = document.getElementById('formLogin');
+        const formSignup = document.getElementById('formSignup');
+
+        function switchTab(active) {
+            const isLogin = active === 'login';
+            tabLogin.classList.toggle('active', isLogin);
+            tabSignup.classList.toggle('active', !isLogin);
+            formLogin.classList.toggle('active', isLogin);
+            formSignup.classList.toggle('active', !isLogin);
+            tabLogin.setAttribute('aria-selected', isLogin);
+            tabSignup.setAttribute('aria-selected', !isLogin);
+        }
+        tabLogin.addEventListener('click', () => switchTab('login'));
+        tabSignup.addEventListener('click', () => switchTab('signup'));
+
+        // ── Password toggle ──
+        function makeToggle(btnId, inputId) {
+            const btn = document.getElementById(btnId);
+            const inp = document.getElementById(inputId);
+            if (!btn || !inp) return;
+            btn.addEventListener('click', () => {
+                const isText = inp.type === 'text';
+                inp.type = isText ? 'password' : 'text';
+                btn.querySelector('i').className = isText ? 'fa-solid fa-eye' : 'fa-solid fa-eye-slash';
+            });
+        }
+        makeToggle('toggleLoginPw', 'loginPassword');
+        makeToggle('toggleSignupPw', 'signupPassword');
+
+        // ── Helpers ──
+        function getInitials(name) {
+            const words = name.trim().split(/\s+/).filter(Boolean);
+            if (!words.length) return 'GC';
+            if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+            return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+        }
+
+        function saveUser(name, accountType) {
+            const displayName = name.trim() || 'GreenCycle User';
+            localStorage.setItem('greencycleUser', JSON.stringify({
+                name: displayName,
+                initials: getInitials(displayName),
+                accountType
+            }));
+        }
+
+        function showError(elId, msg) {
+            const el = document.getElementById(elId);
+            el.textContent = msg;
+            el.classList.add('show');
+            setTimeout(() => el.classList.remove('show'), 3500);
+        }
+
+        function showLoading(btn) {
+            btn.classList.add('loading');
+        }
+
+        function hideLoading(btn) {
+            btn.classList.remove('loading');
+        }
+
+        function showSuccess(title, msg) {
+            document.getElementById('successTitle').textContent = title;
+            document.getElementById('successMsg').textContent = msg;
+            document.getElementById('successOverlay').classList.add('show');
+            setTimeout(() => { window.location.href = 'index.html'; }, 1800);
+        }
+
+        // ── Login submit ──
+        formLogin.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+
+            if (!email) { showError('loginError', 'Please enter your email or username.'); return; }
+            if (!password) { showError('loginError', 'Please enter your password.'); return; }
+            if (password.length < 4) { showError('loginError', 'Password must be at least 4 characters.'); return; }
+
+            const btn = document.getElementById('loginBtn');
+            showLoading(btn);
+
+            setTimeout(() => {
+                hideLoading(btn);
+                const name = email.includes('@') ? email.split('@')[0] : email;
+                saveUser(name, 'password');
+                showSuccess(`Welcome back, ${name}! 🌿`, 'Taking you to GreenCycle…');
+            }, 1000);
+        });
+
+        // ── Signup submit ──
+        formSignup.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const first = document.getElementById('signupFirst').value.trim();
+            const last = document.getElementById('signupLast').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const password = document.getElementById('signupPassword').value.trim();
+
+            if (!first || !last) { showError('signupError', 'Please enter your first and last name.'); return; }
+            if (!email || !email.includes('@')) { showError('signupError', 'Please enter a valid email address.'); return; }
+            if (password.length < 6) { showError('signupError', 'Password must be at least 6 characters.'); return; }
+
+            const btn = document.getElementById('signupBtn');
+            showLoading(btn);
+
+            setTimeout(() => {
+                hideLoading(btn);
+                saveUser(`${first} ${last}`, 'password');
+                showSuccess(`Welcome to GreenCycle, ${first}! 🌿`, 'Your account is ready. Redirecting…');
+            }, 1200);
+        });
+
+        // ── Social auth ──
+        function socialLogin(provider, accountType) {
+            const status = document.getElementById('socialStatus');
+            const google = document.getElementById('googleBtn');
+            const apple = document.getElementById('appleBtn');
+
+            google.disabled = true; apple.disabled = true;
+            status.textContent = `Connecting to ${provider}…`;
+
+            setTimeout(() => {
+                saveUser(`${provider} User`, accountType);
+                status.textContent = '';
+                showSuccess(`Signed in with ${provider} 🌿`, 'Redirecting you now…');
+            }, 1300);
+        }
+
+        document.getElementById('googleBtn').addEventListener('click', () => socialLogin('Google', 'google'));
+        document.getElementById('appleBtn').addEventListener('click', () => socialLogin('Apple', 'apple'));
+    })();
+    </script>
+</body>
+</html>

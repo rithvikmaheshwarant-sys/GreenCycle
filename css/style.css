@@ -441,6 +441,62 @@ header {
     padding: 88px 24px 24px;
 }
 
+.how-it-works {
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 12px;
+}
+
+.how-it-works .eyebrow {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    margin-bottom: 14px;
+    box-shadow: 0 6px 14px rgba(34, 197, 94, 0.28);
+}
+
+.step-card i {
+    font-size: 2rem;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: block;
+}
+
+/* FAQ Section */
+.faq-section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 88px 24px 48px;
+    text-align: center;
+}
+
+.faq-section h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 28px;
+}
+
+.faq-container {
+    display: grid;
+    gap: 14px;
+    text-align: left;
+}
+
+
 .steps-grid,
 .accepted-grid {
     display: grid;
@@ -961,6 +1017,163 @@ header {
 #counterNote {
     color: var(--gray);
 }
+
+/* ========== Calculator Section ========== */
+.calculator-section {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 96px 24px 48px;
+}
+
+.calc-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.calc-header h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 12px;
+}
+
+.calc-header p {
+    color: var(--gray);
+    max-width: 580px;
+    margin: 0 auto;
+    line-height: 1.8;
+}
+
+.calc-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+    align-items: start;
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.58);
+    border-radius: 32px;
+    box-shadow: var(--shadow-lg);
+    padding: 40px 36px;
+}
+
+.calc-inputs {
+    display: grid;
+    gap: 26px;
+}
+
+.calc-group {
+    display: grid;
+    gap: 10px;
+}
+
+.calc-group label {
+    font-weight: 600;
+    color: var(--text);
+    font-size: 0.97rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.calc-group label i {
+    color: var(--green);
+    font-size: 1.05rem;
+}
+
+.calc-group label strong {
+    color: var(--green);
+}
+
+/* Custom range slider */
+.slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--green) var(--val, 10%), rgba(34, 197, 94, 0.15) var(--val, 10%));
+    outline: none;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--green);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 6px 18px rgba(34, 197, 94, 0.45);
+}
+
+.slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--green);
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    cursor: pointer;
+}
+
+/* Results area */
+.calc-results {
+    display: grid;
+    gap: 20px;
+    align-self: center;
+}
+
+.result-box {
+    padding: 28px 24px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(20, 184, 166, 0.06));
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    text-align: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.result-box:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px rgba(34, 197, 94, 0.14);
+}
+
+.result-box i {
+    font-size: 2.2rem;
+    color: var(--green);
+    margin-bottom: 12px;
+    display: block;
+}
+
+.result-box h4 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 6px;
+    font-family: var(--font-heading);
+}
+
+.result-box span {
+    font-size: 0.9rem;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+@media (max-width: 900px) {
+    .calc-card {
+        grid-template-columns: 1fr;
+        padding: 28px 20px;
+    }
+}
+
+/* ======================================== */
 
 .partner-grid {
     display: grid;

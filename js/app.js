@@ -452,23 +452,16 @@ function addParticipation(customItem = null) {
 
     addActivity(`${name} from ${city} donated ${item}.`, "Quick drop registered");
 
-    dropMessageEl.textContent = participationCount === 1
-        ? `Amazing! Your first contribution for ${item} is now part of GreenCycle.`
-        : `Great job! ${participationCount} contributions are helping your community.`;
+    if (dropMessageEl) {
+        dropMessageEl.textContent = participationCount === 1
+            ? `Amazing! Your first contribution for ${item} is now part of GreenCycle.`
+            : `Great job! ${participationCount} contributions are helping your community.`;
+    }
 
     updateParticipationUI();
 }
 
-if (startBtn) {
-    startBtn.addEventListener("click", (event) => {
-        event.preventDefault();
-        if (getStoredUser()) {
-            document.getElementById("dropzone")?.scrollIntoView({ behavior: "smooth" });
-        } else {
-            window.location.href = "login.html";
-        }
-    });
-}
+
 
 function appendAssistantMessage(text, isUser = false) {
     if (!assistantChat) {
@@ -645,12 +638,14 @@ document.addEventListener("keydown", (event) => {
 });
 
 if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", syncFromStorage);
+    document.addEventListener("DOMContentLoaded", () => {
+        syncFromStorage();
+        renderAssistantDefaults();
+    });
 } else {
     syncFromStorage();
+    renderAssistantDefaults();
 }
-
-renderAssistantDefaults();
 
 window.addEventListener("storage", (event) => {
     if (
